@@ -111,6 +111,23 @@ select{padding:8px 10px}
  .panel{border-radius:11px}
  .tag{display:none}
 }
+/* About and licensing dialog */
+.about-dialog{width:min(620px,calc(100vw - 28px));max-height:min(82vh,760px);padding:0;border:1px solid #58652e;border-radius:14px;background:#10190f;color:#e4efb0;box-shadow:0 24px 90px #000b}
+.about-dialog::backdrop{background:#020602c9;backdrop-filter:blur(4px)}
+.about-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid #39482b;background:linear-gradient(120deg,#1c2b17,#121b10)}
+.about-head h2{margin:0;font-size:16px;color:#f0e45b;letter-spacing:.08em}
+.about-head p{margin:2px 0 0;color:#b7c77e;font-size:11px}
+.about-close{margin-left:auto;min-width:36px;font-size:18px;color:#e7edb2}
+.about-content{padding:18px;overflow:auto;max-height:calc(82vh - 70px);font-size:13px;line-height:1.6}
+.about-content h3{margin:18px 0 6px;color:#e8dc58;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.about-content h3:first-child{margin-top:0}
+.about-content p{margin:6px 0;color:#d7e5a2}
+.about-content ul{margin:6px 0;padding-left:20px;color:#d7e5a2}
+.about-content a{color:#f0df54;text-decoration:underline;text-underline-offset:3px}
+.about-content a:hover{color:#fff27a}
+.about-license-note{padding:10px 12px;border:1px solid #48552e;border-radius:8px;background:#1a2615}
+.about-content .muted{color:#a9ba75;font-size:11px}
+@media(max-width:850px){.actions #aboutBtn{flex:none}}
 @media(max-width:480px){
  .actions button{flex:1;white-space:nowrap}
  .workspace{grid-template-rows:190px 680px 420px}
@@ -182,7 +199,33 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </style>
 </head>
 <body>
-<header class="topbar"><div class="brand"><span class="xeon-mark" aria-label="Xenon atomic number 54"><span>5</span><span>4</span></span><span class="brand-name"><b>XEON</b> <small>STUDIO</small></span></div><span class="tag">BROWSER IDE</span><div class="spacer"></div><div class="actions"><button id="saveBtn">Save</button><button id="exportBtn">JSON</button><button id="zipExportBtn">ZIP</button><button id="zipImportBtn">Import</button><button id="historyBtn">History</button><button class="primary" id="runBtn">▶ Run</button></div></header><input id="zipInput" type="file" accept=".zip,application/zip" hidden>
+<header class="topbar"><div class="brand"><span class="xeon-mark" aria-label="Xenon atomic number 54"><span>5</span><span>4</span></span><span class="brand-name"><b>XEON</b> <small>STUDIO</small></span></div><span class="tag">BROWSER IDE</span><div class="spacer"></div><div class="actions"><button id="saveBtn">Save</button><button id="exportBtn">JSON</button><button id="zipExportBtn">ZIP</button><button id="zipImportBtn">Import</button><button id="historyBtn">History</button><button id="aboutBtn" aria-haspopup="dialog" aria-controls="aboutDialog">About / Licenses</button><button class="primary" id="runBtn">▶ Run</button></div></header><input id="zipInput" type="file" accept=".zip,application/zip" hidden>
+<dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutTitle">
+<div class="about-head"><span class="xeon-mark" aria-hidden="true"><span>5</span><span>4</span></span><div><h2 id="aboutTitle">XEON STUDIO</h2><p>About, open-source licensing & third-party notices</p></div><button class="about-close" id="closeAbout" aria-label="Close About dialog">×</button></div>
+<div class="about-content">
+<h3>About Xeon Studio</h3>
+<p>Xeon Studio is a browser-based coding workspace with project editing, live preview, browser-based Python, and project import/export tools.</p>
+<p class="muted">This is an early preview under active development. Some features depend on an internet connection and third-party services/CDNs.</p>
+<h3>Xeon Studio license</h3>
+<div class="about-license-note">
+<p><strong>GNU General Public License v3.0 only (GPL-3.0-only)</strong></p>
+<p>Xeon's original project code is licensed under GPL-3.0-only. You may use, study, modify, and redistribute it under the license terms. If you distribute a modified version, you must provide recipients with its corresponding source code and preserve the required license notices.</p>
+<p>This software is provided without warranty, to the extent permitted by law.</p>
+<p><a href="https://github.com/supermegaultrasword/Xeon/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Read the full GPL-3.0 license</a> · <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">Official GNU license page</a></p>
+</div>
+<h3>Third-party components</h3>
+<ul>
+<li><strong>Monaco Editor 0.52.2</strong> — MIT License. <a href="https://github.com/supermegaultrasword/Xeon/blob/main/licenses/MONACO-MIT.txt" target="_blank" rel="noopener noreferrer">License text</a></li>
+<li><strong>JSZip 3.10.1</strong> — MIT License (JSZip is dual-licensed; Xeon elects its MIT option). <a href="https://github.com/supermegaultrasword/Xeon/blob/main/licenses/JSZIP-MIT.txt" target="_blank" rel="noopener noreferrer">License text</a></li>
+<li><strong>Pyodide 0.26.4</strong> — Mozilla Public License 2.0 (MPL-2.0). <a href="https://github.com/supermegaultrasword/Xeon/blob/main/licenses/PYODIDE-MPL-2.0.txt" target="_blank" rel="noopener noreferrer">License text</a></li>
+</ul>
+<p>Monaco's distribution also includes other third-party components. Their notices are included in the <a href="https://github.com/supermegaultrasword/Xeon/blob/main/licenses/MONACO-THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener noreferrer">Monaco third-party notices</a>.</p>
+<p>See the complete <a href="https://github.com/supermegaultrasword/Xeon/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">third-party component inventory</a> for versions, license details, and redistribution guidance.</p>
+<h3>Source code & project information</h3>
+<p><a href="https://github.com/supermegaultrasword/Xeon" target="_blank" rel="noopener noreferrer">Xeon Studio on GitHub</a> · <a href="https://github.com/supermegaultrasword/Xeon/blob/main/README.md" target="_blank" rel="noopener noreferrer">Documentation</a> · <a href="https://github.com/supermegaultrasword/Xeon/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a></p>
+<p class="muted">Third-party components retain their own licenses. This notice covers the dependency versions currently referenced by Xeon's source; check the repository notices for updates.</p>
+</div>
+</dialog>
 <main class="workspace">
 <section class="panel"><div class="head"><span>Explorer</span><button id="newProjectBtn">＋ Project</button></div><div class="projectbar"><select id="projectSelect" aria-label="Current project"></select><button id="projectMenu" title="Project options">•••</button></div><div class="files"><div class="section-label">PROJECT FILES</div><div id="fileList"></div></div><div class="explorer-footer"><button id="newFileBtn">＋ File</button><button id="renameFileBtn">Rename</button><button id="deleteFileBtn">Delete</button></div></section>
 <section class="panel"><div class="tabs"><div class="tab active" id="activeTab">index.html</div><div class="spacer"></div><span style="padding:10px;color:var(--muted);font-size:10px" id="editorMode">MONACO</span></div><div class="editor-area" id="editor"></div><div class="dock-resize" id="dockResize" title="Drag to resize panel"></div><section class="dock" id="dock"><div class="dock-tabs"><button class="dock-tab active" data-panel="terminal">Terminal</button><button class="dock-tab" data-panel="python">Python</button><button class="dock-tab" data-panel="console">Console</button><div class="spacer"></div><button class="dock-tab" id="clearDock">Clear</button></div>
@@ -248,6 +291,9 @@ async function importZipFile(f){if(!f)return;if(!window.JSZip){toast('ZIP librar
 function restoreBackup(){let backups=[];try{backups=JSON.parse(localStorage.getItem(BACKUP_KEY)||'[]')}catch(e){}if(!backups.length){toast('No restore points yet. They are created automatically when project changes are saved.');return}let choice=prompt('Restore point (enter number):\\n'+backups.slice(0,12).map((b,i)=>(i+1)+'. '+new Date(b.time).toLocaleString()+' — '+((b.state.projects||[]).length)+' project(s)').join('\\n'));if(!choice)return;let index=Number(choice)-1;if(!Number.isInteger(index)||!backups[index]){toast('Invalid restore point');return}if(!confirm('Restore this backup? Your current workspace will first be backed up.'))return;let current=localStorage.getItem(KEY);if(current){backups.unshift({time:Date.now(),state:JSON.parse(current)});backups=backups.slice(0,12)}let chosen=backups[index+1]||backups[index];if(!chosen||!chosen.state){toast('That restore point is unavailable');return}state=clone(chosen.state);state.current=Math.max(0,Math.min(state.current||0,state.projects.length-1));localStorage.setItem(BACKUP_KEY,JSON.stringify(backups));localStorage.setItem(KEY,JSON.stringify(state));renderProjects();syncEditor();toast('Workspace restored')}
 $('projectSelect').onchange=e=>{saveEditor();state.current=Number(e.target.value);persist();renderProjects();syncEditor()};
 $('newProjectBtn').onclick=newProject;$('projectMenu').onclick=projectMenu;$('newFileBtn').onclick=newFile;$('renameFileBtn').onclick=renameFile;$('deleteFileBtn').onclick=deleteFile;
+$('aboutBtn').onclick=()=>{if(!$('aboutDialog').open)$('aboutDialog').showModal()};
+$('closeAbout').onclick=()=>$('aboutDialog').close();
+$('aboutDialog').addEventListener('click',e=>{if(e.target===$('aboutDialog'))$('aboutDialog').close()});
 $('saveBtn').onclick=()=>{saveEditor();toast('Saved in this browser')};$('exportBtn').onclick=exportProject;$('zipExportBtn').onclick=exportZip;$('zipImportBtn').onclick=()=>$('zipInput').click();$('zipInput').onchange=e=>{importZipFile(e.target.files[0]);e.target.value=''};$('historyBtn').onclick=restoreBackup;$('runBtn').onclick=runPreview;$('refreshBtn').onclick=runPreview;
 document.querySelectorAll('.dock-tab[data-panel]').forEach(b=>b.onclick=()=>showPanel(b.dataset.panel));$('clearDock').onclick=()=>{let active=document.querySelector('.dock-tab.active')?.dataset.panel;if(active==='terminal')$('terminalOutput').innerHTML='';else if(active==='console')$('consoleOutput').innerHTML='';else $('pythonResult').textContent=''};
 let resizing=false,startY=0,startH=0;$('dockResize').addEventListener('pointerdown',e=>{resizing=true;startY=e.clientY;startH=$('dock').getBoundingClientRect().height;$('dockResize').setPointerCapture(e.pointerId)});$('dockResize').addEventListener('pointermove',e=>{if(!resizing)return;let h=Math.max(110,Math.min(window.innerHeight*.65,startH+startY-e.clientY));$('dock').style.height=h+'px'});$('dockResize').addEventListener('pointerup',()=>resizing=false);$('dockResize').addEventListener('pointercancel',()=>resizing=false);
