@@ -1,303 +1,60 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Xeon Studio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10150b">
+<meta name="description" content="Meet Xeon Studio: a free, open-source coding workspace that runs in your browser.">
+<title>Xeon Studio — Build without the subscription</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#111a2d;--panel2:#162238;--line:#263550;--text:#e8eefb;--muted:#91a2bd;--accent:#70a5ff;--green:#65d6a2;--red:#ff7777}
-*{box-sizing:border-box}body{margin:0;height:100vh;overflow:hidden;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{border:1px solid var(--line);background:var(--panel2);border-radius:7px;padding:7px 10px;cursor:pointer}button:hover{border-color:var(--accent)}button.primary{background:#2864c7;border-color:#3978dc;color:white}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px;min-width:0}
-.topbar{height:56px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line);background:#0e1628}.brand{font-weight:800;font-size:17px;white-space:nowrap}.brand b{color:var(--accent)}.tag{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:3px 7px;border-radius:20px}.spacer{flex:1}.actions{display:flex;gap:6px}
-.workspace{height:calc(100vh - 56px);display:grid;grid-template-columns:225px minmax(320px,1fr)  minmax(260px,32%);gap:1px;background:var(--line)}.panel{min-width:0;min-height:0;background:var(--bg);display:flex;flex-direction:column}.head{height:40px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 11px;background:var(--panel);border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}.head button{padding:4px 7px;font-size:11px}
-.projectbar{padding:9px;display:flex;gap:6px;border-bottom:1px solid var(--line)}.projectbar select{flex:1}.files{padding:10px;overflow:auto;flex:1}.section-label{font-size:10px;color:var(--muted);letter-spacing:.1em;margin-bottom:8px}.file{display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:6px;cursor:pointer;color:#c9d6ea}.file.active,.file:hover{background:#1a2b47;color:white}.file small{margin-left:auto;color:var(--muted);font-size:10px}.folder{padding:5px 8px;color:#91a2bd;font-size:11px;font-weight:700}.file span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.explorer-footer{padding:9px;border-top:1px solid var(--line);display:flex;gap:5px}.explorer-footer button{flex:1;font-size:11px;padding:6px 3px}
-.tabs{height:37px;flex:none;display:flex;align-items:stretch;background:var(--panel);border-bottom:1px solid var(--line)}.tab{padding:9px 13px;color:var(--muted);font-size:12px}.tab.active{background:var(--bg);color:var(--text);border-top:2px solid var(--accent)}.editor-area{flex:1;min-height:80px;position:relative;background:#0b1222}#editor{height:100%;width:100%}.fallback{height:100%;width:100%;resize:none;border:0;outline:0;background:#0b1222;color:#dce8fb;padding:13px;font:13px/1.6 ui-monospace,monospace;tab-size:2}
-.dock-resize{height:5px;flex:none;background:#1b2a43;cursor:row-resize}.dock-resize:hover{background:var(--accent)}.dock{height:245px;min-height:110px;max-height:65%;flex:none;display:flex;flex-direction:column;background:#0d1526}.dock-tabs{height:36px;flex:none;display:flex;align-items:center;background:var(--panel);border-bottom:1px solid var(--line);gap:2px;padding:0 7px}.dock-tab{border:0;border-radius:0;background:transparent;color:var(--muted);font-size:11px;padding:9px 11px}.dock-tab.active{color:var(--text);border-bottom:2px solid var(--accent)}.dock-body{flex:1;min-height:0;display:none}.dock-body.active{display:flex}.terminal-output{flex:1;overflow:auto;padding:10px 12px;font:12px/1.6 ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;color:#cbd8eb}.term-line{display:flex;gap:8px;padding:5px 10px;border-top:1px solid var(--line);font:12px ui-monospace,monospace}.prompt{color:var(--green)}.term-line input{flex:1;background:transparent;border:0;outline:0;min-width:0}.python-pane{width:100%;display:grid;grid-template-columns:1fr 1fr;min-height:0}.python-pane textarea{resize:none;min-width:0;border:0;border-right:1px solid var(--line);background:#0b1222;color:#dce8fb;padding:10px;font:12px/1.55 ui-monospace,monospace}.python-result{overflow:auto;padding:10px;font:12px/1.55 ui-monospace,monospace;white-space:pre-wrap}.python-actions{display:flex;gap:6px;padding:6px 9px;border-bottom:1px solid var(--line)}.console-output{flex:1;overflow:auto;padding:10px;font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap}.log{padding:2px 0;border-bottom:1px solid #1b2940}.log.error{color:#ff9292}.log.warn{color:#f6cb75}.log.info{color:#9dbcf0}
-.status{height:25px;flex:none;background:#101a2d;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 10px;color:var(--muted);font-size:10px}.ok{color:var(--green)}
-.preview-toolbar{display:flex;gap:5px}.preview-toolbar button{padding:4px 7px;font-size:11px}.preview-area{flex:1;min-height:0;background:white}.preview-frame{width:100%;height:100%;border:0;background:white}.toast{position:fixed;bottom:35px;left:50%;transform:translateX(-50%);background:#1d3150;border:1px solid #3d5c89;padding:8px 13px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}.toast.show{opacity:1}
-@media(max-width:850px){body{height:auto;min-height:100vh;overflow:auto}.workspace{height:auto;min-height:calc(100vh - 56px);grid-template-columns:1fr;grid-template-rows:190px 720px 480px}.panel{min-height:0}.tag{display:none}.topbar{padding:0 8px}.brand{font-size:15px}.actions button{padding:6px}}
-
-/* Xeon Studio visual refresh */
-:root{
- color-scheme:dark;
- --bg:#080d18;--panel:#0e1727;--panel2:#142238;--line:#22334d;
- --text:#edf4ff;--muted:#8fa3bf;--accent:#78aaff;--green:#63dfb0;--red:#ff7e91;
- --glow:rgba(83,143,255,.18)
-}
-body{
- background:radial-gradient(ellipse at 50% -25%,#1b3154 0%,#0b1424 42%,#080d18 78%);
- font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- letter-spacing:.01em
-}
-.topbar{
- height:62px;padding:0 20px;gap:13px;
- background:rgba(9,16,29,.88);backdrop-filter:blur(18px);
- border-bottom:1px solid rgba(128,164,214,.16);
- box-shadow:0 8px 30px rgba(0,0,0,.18)
-}
-.brand{font-size:18px;letter-spacing:.075em}
-.brand b{background:linear-gradient(110deg,#8dc2ff,#668cff 65%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tag{border-color:#304765;background:#111f33;color:#a8bdd9;letter-spacing:.12em}
-.actions{gap:7px}
-button,select{
- border:1px solid #2b405f;background:linear-gradient(180deg,#192b45,#122138);
- border-radius:9px;transition:border-color .16s,background .16s,transform .16s,box-shadow .16s
-}
-button{padding:8px 12px;color:#dce9fb}
-button:hover{border-color:#78aaff;background:#1b3455;box-shadow:0 0 0 3px rgba(120,170,255,.08)}
-button:active{transform:translateY(1px)}
-button.primary{background:linear-gradient(135deg,#397de0,#665bd5);border-color:#719cff;box-shadow:0 5px 18px rgba(61,111,219,.22)}
-button.primary:hover{background:linear-gradient(135deg,#4b8cf0,#786be8)}
-select{padding:8px 10px}
-.workspace{
- height:calc(100vh - 62px);grid-template-columns:245px minmax(340px,1fr) minmax(280px,32%);
- gap:10px;padding:10px;background:transparent
-}
-.panel{
- overflow:hidden;border:1px solid rgba(126,160,207,.17);border-radius:13px;
- background:rgba(12,21,36,.94);box-shadow:0 12px 35px rgba(0,0,0,.2)
-}
-.head{
- height:43px;padding:0 14px;background:linear-gradient(180deg,#14243a,#101c2e);
- border-bottom:1px solid rgba(126,160,207,.14);color:#a9bdd8;
- font-size:10px;letter-spacing:.13em
-}
-.head button{border-radius:7px}
-.projectbar{padding:11px;background:#0d1829;border-bottom:1px solid rgba(126,160,207,.12)}
-.files{padding:13px}
-.section-label{font-size:9px;letter-spacing:.16em;color:#7189a8;margin:2px 0 10px}
-.file{padding:8px 10px;margin:2px 0;border:1px solid transparent;border-radius:8px;color:#b9c9df;transition:.15s}
-.file.active{background:linear-gradient(90deg,rgba(75,128,215,.22),rgba(75,128,215,.07));border-color:rgba(112,161,245,.25);color:#f0f6ff}
-.file:hover{background:#172943}
-.file small{font-size:9px;letter-spacing:.06em}
-.explorer-footer{padding:10px;border-top:1px solid rgba(126,160,207,.14);background:#0d1829}
-.explorer-footer button{font-size:10px}
-.tabs{height:40px;background:#101c2e;border-bottom:1px solid rgba(126,160,207,.15)}
-.tab{padding:11px 15px;font-size:11px}
-.tab.active{background:#0b1423;border-top:2px solid #83b4ff;color:#f3f7ff}
-.editor-area{background:#0a1220}
-.fallback{background:#0a1220}
-.dock-resize{height:6px;background:#15243a}
-.dock-resize:hover{background:#6d9de8}
-.dock{background:#0a1423}
-.dock-tabs{height:39px;background:#101c2e;border-bottom:1px solid rgba(126,160,207,.14);padding:0 10px}
-.dock-tab{font-size:10px;letter-spacing:.035em;padding:10px 13px}
-.dock-tab.active{color:#eaf3ff;border-bottom:2px solid #83b4ff}
-.terminal-output,.python-result,.console-output{color:#c5d6ec}
-.term-line{padding:8px 12px;background:#0d192a;border-top:1px solid rgba(126,160,207,.14)}
-.term-line input{color:#edf4ff}
-.python-actions{padding:8px 11px;background:#0e192a;border-bottom:1px solid rgba(126,160,207,.13)}
-.python-pane textarea{background:#0a1423;color:#dceaff}
-.log{border-bottom-color:rgba(126,160,207,.1)}
-.status{
- height:27px;padding:0 12px;background:#0c1727;
- border-top:1px solid rgba(126,160,207,.14);font-size:9px;letter-spacing:.025em
-}
-.preview-area{background:#fff}
-.preview-toolbar button{font-size:10px}
-.toast{
- bottom:24px;background:#172b48;border:1px solid #466a9c;
- border-radius:10px;padding:10px 15px;box-shadow:0 12px 35px #0008
-}
-:focus-visible{outline-color:#91bdff!important}
-@media(max-width:1050px){
- .workspace{grid-template-columns:205px minmax(300px,1fr) minmax(230px,30%)}
- .topbar{padding:0 12px}
- .actions button{padding:7px 9px}
-}
-@media(max-width:850px){
- body{height:auto;min-height:100vh;overflow:auto}
- .topbar{height:auto;min-height:62px;flex-wrap:wrap;padding:10px}
- .actions{width:100%;overflow-x:auto;padding-bottom:2px}
- .workspace{height:auto;min-height:calc(100vh - 62px);grid-template-columns:1fr;grid-template-rows:210px 720px 480px;padding:8px;gap:8px}
- .panel{border-radius:11px}
- .tag{display:none}
-}
-/* About and licensing dialog */
-.about-dialog{width:min(620px,calc(100vw - 28px));max-height:min(82vh,760px);padding:0;border:1px solid #58652e;border-radius:14px;background:#10190f;color:#e4efb0;box-shadow:0 24px 90px #000b}
-.about-dialog::backdrop{background:#020602c9;backdrop-filter:blur(4px)}
-.about-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid #39482b;background:linear-gradient(120deg,#1c2b17,#121b10)}
-.about-head h2{margin:0;font-size:16px;color:#f0e45b;letter-spacing:.08em}
-.about-head p{margin:2px 0 0;color:#b7c77e;font-size:11px}
-.about-close{margin-left:auto;min-width:36px;font-size:18px;color:#e7edb2}
-.about-content{padding:18px;overflow:auto;max-height:calc(82vh - 70px);font-size:13px;line-height:1.6}
-.about-content h3{margin:18px 0 6px;color:#e8dc58;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.about-content h3:first-child{margin-top:0}
-.about-content p{margin:6px 0;color:#d7e5a2}
-.about-content ul{margin:6px 0;padding-left:20px;color:#d7e5a2}
-.about-content a{color:#f0df54;text-decoration:underline;text-underline-offset:3px}
-.about-content a:hover{color:#fff27a}
-.about-license-note{padding:10px 12px;border:1px solid #48552e;border-radius:8px;background:#1a2615}
-.about-content .muted{color:#a9ba75;font-size:11px}
-@media(max-width:850px){.actions #aboutBtn{flex:none}}
-@media(max-width:480px){
- .actions button{flex:1;white-space:nowrap}
- .workspace{grid-template-rows:190px 680px 420px}
- .python-pane{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
- .python-pane textarea{border-right:0;border-bottom:1px solid var(--line)}
-}
-
-
-/* Xenon-inspired terminal palette: UI chrome only; preserve Monaco syntax colors. */
-:root{
- --bg:#080d0a;--panel:#101910;--panel2:#192419;--line:#35432b;
- --text:#d9ef9b;--muted:#a0ae65;--accent:#e4d64f;--green:#a8d95b;
- --red:#ff8178;--glow:rgba(207,220,65,.15)
-}
-body{background:radial-gradient(ellipse at 50% -30%,#27331a 0%,#111b10 43%,#080d0a 82%);color:#d9ef9b}
-.topbar{background:rgba(9,16,10,.94);border-bottom-color:#3a4829;box-shadow:0 8px 30px #0006}
-.brand{display:flex;align-items:center;gap:10px;letter-spacing:.08em}
-.xeon-mark{
- width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:0;
- border:1px solid #b4c94a;border-radius:9px;
- background:linear-gradient(145deg,#29351a,#111a10);
- color:#e8df55;font:900 17px/1 ui-monospace,SFMono-Regular,monospace;
- letter-spacing:-.12em;padding-right:3px;
- box-shadow:inset 0 0 13px #c8d94a1c,0 0 17px #c4d84a17
-}
-.xeon-mark span:first-child{transform:translateY(-3px) skewY(-8deg)}
-.xeon-mark span:last-child{transform:translateY(3px) skewY(-8deg);color:#a8d95b}
-.brand-name{display:flex;align-items:baseline;gap:7px}
-.brand b{background:linear-gradient(110deg,#f0e45b,#a9d65b 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand-name small{font-size:10px;color:#b3c77b;letter-spacing:.19em}
-.tag{border-color:#536331;background:#182315;color:#d5df8a}
-button,select{border-color:#465536;background:linear-gradient(180deg,#25331e,#192519);color:#dceba7}
-button:hover{border-color:#e1d64e;background:#303d20;box-shadow:0 0 0 3px rgba(224,214,78,.09)}
-button.primary{background:linear-gradient(135deg,#748d31,#b0a82d);border-color:#d9d14c;color:#10170b;box-shadow:0 5px 18px #b8b83a22;font-weight:750}
-button.primary:hover{background:linear-gradient(135deg,#8ca83b,#d1c43c)}
-.workspace{background:transparent}
-.panel{background:rgba(12,20,12,.96);border-color:#35442b;box-shadow:0 12px 35px #0005}
-.head{background:linear-gradient(180deg,#202d1b,#151f14);border-bottom-color:#39472a;color:#e0d65e}
-.projectbar,.explorer-footer{background:#111b11;border-color:#35432a}
-.section-label{color:#b5c66b}
-.file{color:#c9dda0}
-.file.active{background:linear-gradient(90deg,#6f812b40,#6f812b12);border-color:#9eaa3b66;color:#f0efb2}
-.file:hover{background:#26351d}
-.file small,.folder{color:#b4c27b}
-.tabs,.dock-tabs{background:#172216;border-color:#3a482c}
-.tab{color:#aebd7a}
-.tab.active{background:#0b130b;color:#e5e69a;border-top-color:#e1d64e}
-.dock{background:#0b130c}
-.dock-resize{background:#39472b}
-.dock-resize:hover{background:#c5c944}
-.dock-tab{color:#aeba76}
-.dock-tab.active{color:#e7e99b;border-bottom-color:#e1d64e}
-.terminal-output,.console-output,.python-result{color:#cce59a}
-.term-line{background:#101a10;border-color:#39472b}
-.prompt,.ok{color:#b8e36b}
-.term-line input{color:#e8edaa}
-.python-actions{background:#131e12;border-color:#39472b}
-.status{background:#101a10;border-color:#39472b;color:#aeba76}
-.log{border-bottom-color:#2d3a25}
-.log.info{color:#d9d75f}
-.toast{background:#26351b;border-color:#a1a93d;color:#f0edb1;box-shadow:0 12px 35px #0009}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:#e1d64e}
-.preview-toolbar button{color:#e2eaa4}
-/* Keep the code surface and Monaco's language token colors untouched. */
-.editor-area,#editor,.fallback{background:#0b1222}
-.fallback{color:#dce8fb}
-@media(max-width:850px){.brand-name small{display:none}}
-
+:root{color-scheme:dark;--bg:#10150b;--surface:#171f10;--surface2:#202a16;--line:#354322;--text:#f2f6e8;--muted:#b4c09c;--green:#a8e063;--green2:#72b83e;--yellow:#f3d45b;--ink:#18200e;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#263819 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit}button,a{ -webkit-tap-highlight-color:transparent}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}.top{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #354322}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:850;letter-spacing:.02em;font-size:20px}.atom{width:42px;height:42px;border:1px solid var(--green);border-radius:12px;display:grid;place-items:center;color:var(--yellow);font-weight:950;font-size:20px;box-shadow:inset 0 0 20px #a8e06318}.atom small{font-size:9px;display:block;line-height:1;text-align:center;color:var(--green)}.nav{display:flex;gap:24px;align-items:center;color:var(--muted);font-size:14px}.nav a{text-decoration:none}.nav a:hover{color:var(--yellow)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:9px;text-decoration:none;font-weight:800;border:1px solid var(--green);transition:transform .15s,background .15s}.btn:hover{transform:translateY(-2px)}.btn.primary{background:var(--green);color:var(--ink);border-color:var(--green)}.btn.secondary{background:transparent;color:var(--text)}.hero{padding:92px 0 76px;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}.eyebrow{color:var(--yellow);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:12px}.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-.055em;margin:18px 0}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);font-size:18px;max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 18px}.micro{font-size:13px!important;color:#8e9c78!important}.mock{background:#0a0e08;border:1px solid #536a34;border-radius:16px;padding:14px;box-shadow:0 25px 80px #0008;transform:rotate(1deg)}.mockbar{display:flex;align-items:center;gap:7px;border-bottom:1px solid #27351c;padding:4px 2px 13px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--yellow)}.mockbody{display:grid;grid-template-columns:105px 1fr;min-height:245px}.files{padding:17px 10px;color:#8fa27a;font:12px/2 ui-monospace,monospace;border-right:1px solid #27351c}.code{padding:22px 17px;font:12px/2 ui-monospace,monospace;color:#dce8c9;overflow:hidden}.code .g{color:#a8e063}.code .y{color:#f3d45b}.code .b{color:#82b9ef}.code .m{color:#c6a2ed}.status{display:flex;justify-content:space-between;color:#82936c;font-size:10px;border-top:1px solid #27351c;padding:10px 3px 0}.strip{border-block:1px solid var(--line);background:#151e0f}.stripin{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:18px 0;color:var(--muted);font-size:13px}.strip strong{color:var(--green)}section{padding:76px 0}.section-head{max-width:690px;margin-bottom:34px}.section-head h2{font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.035em;margin:10px 0}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:linear-gradient(145deg,#1b2513,#131a0e);border:1px solid var(--line);border-radius:13px;padding:23px}.feature .ico{font-size:22px;color:var(--yellow)}.feature h3{margin:12px 0 6px;font-size:18px}.feature p{margin:0;color:var(--muted);font-size:14px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}.step{border-top:2px solid var(--green);padding-top:16px}.step:before{counter-increment:step;content:"0" counter(step);color:var(--yellow);font-weight:900;font-size:13px;letter-spacing:.1em}.step h3{margin:9px 0 5px}.step p{color:var(--muted);font-size:14px;margin:0}.compare{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#141c0f}.compare th,.compare td{text-align:left;padding:15px 17px;border-bottom:1px solid var(--line);vertical-align:top}.compare th{color:var(--yellow);font-size:13px}.compare td{font-size:14px;color:var(--muted)}.compare td:first-child{color:var(--text);font-weight:700;width:24%}.compare tr:last-child td{border-bottom:0}.compare .xeon{color:var(--green);font-weight:800}.honest{background:#202616;border:1px solid #58652d;border-left:4px solid var(--yellow);border-radius:10px;padding:20px 22px;color:var(--muted);font-size:14px;margin-top:20px}.honest strong{color:var(--yellow)}.cta{background:linear-gradient(120deg,#263b19,#17210f);border:1px solid #536a34;border-radius:18px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:24px}.cta h2{font-size:clamp(27px,4vw,40px);line-height:1.1;margin:0 0 9px}.cta p{color:var(--muted);margin:0}.footer{padding:32px 0 42px;border-top:1px solid var(--line);color:#91a17a;font-size:13px}.footerin{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer a{color:var(--green);text-decoration:none}.footer a:hover{text-decoration:underline}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:35px;padding:65px 0}.grid{grid-template-columns:repeat(2,1fr)}.nav{gap:13px}.nav .hide{display:none}.cta{align-items:flex-start;flex-direction:column}}@media(max-width:560px){.wrap{width:min(var(--max),calc(100% - 28px))}.top{height:66px}.nav{font-size:12px;gap:10px}.nav .hide{display:none}.brand{font-size:17px}.hero{padding:52px 0}.hero p{font-size:16px}.grid,.steps{grid-template-columns:1fr}.mockbody{grid-template-columns:82px 1fr}.code{font-size:10px;padding:16px 10px}.files{font-size:10px}.compare th,.compare td{padding:11px 9px;font-size:12px}.compare td:first-child{width:27%}section{padding:56px 0}.cta{padding:27px 22px}}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="brand"><span class="xeon-mark" aria-label="Xenon atomic number 54"><span>5</span><span>4</span></span><span class="brand-name"><b>XEON</b> <small>STUDIO</small></span></div><span class="tag">BROWSER IDE</span><div class="spacer"></div><div class="actions"><button id="saveBtn">Save</button><button id="exportBtn">JSON</button><button id="zipExportBtn">ZIP</button><button id="zipImportBtn">Import</button><button id="historyBtn">History</button><button id="aboutBtn" aria-haspopup="dialog" aria-controls="aboutDialog">About / Licenses</button><button class="primary" id="runBtn">▶ Run</button></div></header><input id="zipInput" type="file" accept=".zip,application/zip" hidden>
-<dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutTitle">
-<div class="about-head"><span class="xeon-mark" aria-hidden="true"><span>5</span><span>4</span></span><div><h2 id="aboutTitle">XEON STUDIO</h2><p>About, open-source licensing & third-party notices</p></div><button class="about-close" id="closeAbout" aria-label="Close About dialog">×</button></div>
-<div class="about-content">
-<h3>About Xeon Studio</h3>
-<p>Xeon Studio is a browser-based coding workspace with project editing, live preview, browser-based Python, and project import/export tools.</p>
-<p class="muted">This is an early preview under active development. Some features depend on an internet connection and third-party services/CDNs.</p>
-<h3>Xeon Studio license</h3>
-<div class="about-license-note">
-<p><strong>GNU General Public License v3.0 only (GPL-3.0-only)</strong></p>
-<p>Xeon's original project code is licensed under GPL-3.0-only. You may use, study, modify, and redistribute it under the license terms. If you distribute a modified version, you must provide recipients with its corresponding source code and preserve the required license notices.</p>
-<p>This software is provided without warranty, to the extent permitted by law.</p>
-<p><a href="https://github.com/supermegaultrasword/Xeon/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Read the full GPL-3.0 license</a> · <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">Official GNU license page</a></p>
+<header class="wrap top">
+<a class="brand" href="#" aria-label="Xeon Studio home"><span class="atom"><span><small>54</small>Xe</span></span> XEON STUDIO</a>
+<nav class="nav" aria-label="Main navigation"><a href="#features">Features</a><a href="#how">How to use</a><a class="hide" href="#why">Why Xeon</a><a href="https://github.com/supermegaultrasword/Xeon">GitHub</a><a class="btn primary" href="studio.html">Open Studio ↗</a></nav>
+</header>
+<main>
+<div class="wrap hero">
+<div><div class="eyebrow">Element 54 · Your browser-based coding workspace</div>
+<h1>Build more.<br><span>Pay less.</span><br>Code your way.</h1>
+<p>Meet Xeon Studio: a free, open-source workspace for writing code, organizing projects, previewing websites, and experimenting with Python — right in your browser.</p>
+<div class="actions"><a class="btn primary" href="studio.html">Launch Xeon Studio <span aria-hidden="true">→</span></a><a class="btn secondary" href="#how">See how it works</a></div>
+<p class="micro">No subscription. No installer. No account required for the current preview.</p></div>
+<div class="mock" role="img" aria-label="Illustration of a code editor with a file explorer and colorful code"><div class="mockbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span style="margin-left:8px">Xeon Studio / index.html</span></div><div class="mockbody"><div class="files">PROJECT<br>▾ website<br>&nbsp; index.html<br>&nbsp; style.css<br>&nbsp; app.js<br>+ new file</div><div class="code"><span class="m">&lt;!doctype html&gt;</span><br><span class="b">&lt;html</span> lang=<span class="y">"en"</span><span class="b">&gt;</span><br>&nbsp;&nbsp;<span class="b">&lt;h1&gt;</span><span class="g">Hello, world!</span><span class="b">&lt;/h1&gt;</span><br>&nbsp;&nbsp;<span class="m">&lt;style&gt;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;body {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color: <span class="y">#a8e063</span>;<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;<span class="m">&lt;/style&gt;</span><br><span class="b">&lt;/html&gt;</span></div></div><div class="status"><span>● Workspace ready</span><span>HTML · CSS · JS</span></div></div>
 </div>
-<h3>Third-party components</h3>
-<ul>
-<li><strong>Monaco Editor 0.52.2</strong> — MIT License. <a href="https://github.com/supermegaultrasword/Xeon/blob/main/licenses/MONACO-MIT.txt" target="_blank" rel="noopener noreferrer">License text</a></li>
-<li><strong>JSZip 3.10.1</strong> — MIT License (JSZip is dual-licensed; Xeon elects its MIT option). <a href="https://github.com/supermegaultrasword/Xeon/blob/main/licenses/JSZIP-MIT.txt" target="_blank" rel="noopener noreferrer">License text</a></li>
-<li><strong>Pyodide 0.26.4</strong> — Mozilla Public License 2.0 (MPL-2.0). <a href="https://github.com/supermegaultrasword/Xeon/blob/main/licenses/PYODIDE-MPL-2.0.txt" target="_blank" rel="noopener noreferrer">License text</a></li>
-</ul>
-<p>Monaco's distribution also includes other third-party components. Their notices are included in the <a href="https://github.com/supermegaultrasword/Xeon/blob/main/licenses/MONACO-THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener noreferrer">Monaco third-party notices</a>.</p>
-<p>See the complete <a href="https://github.com/supermegaultrasword/Xeon/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">third-party component inventory</a> for versions, license details, and redistribution guidance.</p>
-<h3>Source code & project information</h3>
-<p><a href="https://github.com/supermegaultrasword/Xeon" target="_blank" rel="noopener noreferrer">Xeon Studio on GitHub</a> · <a href="https://github.com/supermegaultrasword/Xeon/blob/main/README.md" target="_blank" rel="noopener noreferrer">Documentation</a> · <a href="https://github.com/supermegaultrasword/Xeon/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a></p>
-<p class="muted">Third-party components retain their own licenses. This notice covers the dependency versions currently referenced by Xeon's source; check the repository notices for updates.</p>
+<div class="strip"><div class="wrap stripin"><span><strong>FREE</strong> to use</span><span><strong>OPEN SOURCE</strong> under GPL-3.0</span><span><strong>IN YOUR BROWSER</strong> on supported devices</span><span><strong>YOUR PROJECTS</strong> stored locally</span></div></div>
+<section id="features" class="wrap"><div class="section-head"><div class="eyebrow">Your toolkit</div><h2>Everything you need to get building.</h2><p>A focused set of tools for learning, experimenting, and making web projects without paying for a coding subscription.</p></div>
+<div class="grid">
+<article class="feature"><div class="ico">⌘</div><h3>Powerful code editor</h3><p>Monaco Editor brings familiar editing tools and colorful syntax highlighting to your browser.</p></article>
+<article class="feature"><div class="ico">▤</div><h3>Projects &amp; files</h3><p>Create projects, organize files and folders, rename items, and switch between workspaces.</p></article>
+<article class="feature"><div class="ico">▷</div><h3>Live website preview</h3><p>Run your HTML, CSS, and JavaScript in a sandboxed preview and see changes as you build.</p></article>
+<article class="feature"><div class="ico">Py</div><h3>Python in the browser</h3><p>Experiment with Python using Pyodide, without installing a separate Python environment.</p></article>
+<article class="feature"><div class="ico">⌁</div><h3>Console &amp; terminal simulator</h3><p>Inspect preview logs and errors, and use simple workspace commands to explore your files.</p></article>
+<article class="feature"><div class="ico">⇅</div><h3>Portable projects &amp; restore</h3><p>Import and export ZIP projects, save workspace data locally, and recover from available restore points.</p></article>
+</div></section>
+<section id="how" class="wrap"><div class="section-head"><div class="eyebrow">Start in minutes</div><h2>How to use Xeon Studio.</h2><p>You can go from a blank workspace to a running web page in just a few steps.</p></div>
+<div class="steps">
+<article class="step"><h3>Open the studio</h3><p>Choose <b>Launch Xeon Studio</b>. The editor opens in your browser — no desktop installation or account setup for the current version.</p></article>
+<article class="step"><h3>Create a project</h3><p>Use the project controls to make a workspace. Add files such as <code>index.html</code>, <code>style.css</code>, and <code>app.js</code> from the file explorer.</p></article>
+<article class="step"><h3>Write, run &amp; save</h3><p>Write your code, press <b>Run</b> to refresh the preview, and use the console or Python panel when you need them. Export a ZIP to keep a portable copy.</p></article>
 </div>
-</dialog>
-<main class="workspace">
-<section class="panel"><div class="head"><span>Explorer</span><button id="newProjectBtn">＋ Project</button></div><div class="projectbar"><select id="projectSelect" aria-label="Current project"></select><button id="projectMenu" title="Project options">•••</button></div><div class="files"><div class="section-label">PROJECT FILES</div><div id="fileList"></div></div><div class="explorer-footer"><button id="newFileBtn">＋ File</button><button id="renameFileBtn">Rename</button><button id="deleteFileBtn">Delete</button></div></section>
-<section class="panel"><div class="tabs"><div class="tab active" id="activeTab">index.html</div><div class="spacer"></div><span style="padding:10px;color:var(--muted);font-size:10px" id="editorMode">MONACO</span></div><div class="editor-area" id="editor"></div><div class="dock-resize" id="dockResize" title="Drag to resize panel"></div><section class="dock" id="dock"><div class="dock-tabs"><button class="dock-tab active" data-panel="terminal">Terminal</button><button class="dock-tab" data-panel="python">Python</button><button class="dock-tab" data-panel="console">Console</button><div class="spacer"></div><button class="dock-tab" id="clearDock">Clear</button></div>
-<div class="dock-body active" id="terminalPanel" style="flex-direction:column"><div class="terminal-output" id="terminalOutput">Xeon Terminal · browser workspace\nType <b>help</b> for available commands.\n</div><form class="term-line" id="terminalForm"><span class="prompt">xeon:~$</span><input id="terminalInput" autocomplete="off" spellcheck="false" aria-label="Terminal command"><button type="submit">Run</button></form></div>
-<div class="dock-body" id="pythonPanel" style="flex-direction:column"><div class="python-actions"><button class="primary" id="runPython">▶ Run Python</button><span id="pythonStatus" style="font-size:11px;color:var(--muted);align-self:center">Python loads on first run (Pyodide)</span></div><div class="python-pane"><textarea id="pythonCode" spellcheck="false" aria-label="Python code">print("Hello from Python in Xeon!")
-for number in range(1, 6):
-    print(number)</textarea><div class="python-result" id="pythonResult">Python output will appear here.</div></div></div>
-<div class="dock-body" id="consolePanel"><div class="console-output" id="consoleOutput">JavaScript console output from your preview will appear here.\n</div></div></section><div class="status"><span class="ok">● Ready</span><span id="languageStatus">HTML</span><span id="saveStatus">Saved locally</span><span class="spacer"></span><span>Xeon Studio</span></div></section>
-<section class="panel"><div class="head"><span>Live Preview</span><div class="preview-toolbar"><button id="refreshBtn">↻ Refresh</button></div></div><div class="preview-area"><iframe title="Live preview" class="preview-frame" id="preview" sandbox="allow-scripts"></iframe></div></section>
-</main><div class="toast" id="toast" role="status"></div>
-<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-<script>
-(function(){
-'use strict';
-const KEY='xeon-studio-workspaces-v2', BACKUP_KEY='xeon-studio-history-v1', clone=x=>JSON.parse(JSON.stringify(x));
-const starterFiles={
-'index.html':{language:'html',content:'<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>My Xeon Project</title>\n  <link rel="stylesheet" href="styles.css">\n</head>\n<body>\n  <main class="card">\n    <h1>Hello, world.</h1>\n    <p>Edit this page and press Run.</p>\n    <button id="hello">Click me</button>\n  </main>\n  <script src="script.js"><\/script>\n</body>\n</html>'},
-'script.js':{language:'javascript',content:'const button = document.querySelector("#hello");\nif (button) button.addEventListener("click", () => console.log("Hello from Xeon!"));\nconsole.log("Preview is running.");'},
-'styles.css':{language:'css',content:'body{min-height:100vh;display:grid;place-items:center;margin:0;background:#eef3fb;font-family:system-ui,sans-serif}.card{padding:42px;border-radius:18px;background:white;box-shadow:0 16px 50px #182c4a20}h1{color:#18345e}button{padding:11px 17px;border:0;border-radius:8px;background:#2864c7;color:white;cursor:pointer}'}
-};
-function makeProject(name){return{name,files:clone(starterFiles),activeFile:'index.html'}}
-let state;try{state=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-if(!state||!Array.isArray(state.projects)||!state.projects.length)state={current:0,projects:[makeProject('My First Project')]};
-state.current=Math.max(0,Math.min(state.current||0,state.projects.length-1));
-let editor=null,fallback=null,pyodide=null,pyLoading=null,history=[],historyIndex=0,toastTimer;
-const $=id=>document.getElementById(id), project=()=>state.projects[state.current], file=()=>project().files[project().activeFile];
-function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1900)}
-function persist(){try{const next=JSON.stringify(state),previous=localStorage.getItem(KEY);if(previous&&previous!==next){let backups=[];try{backups=JSON.parse(localStorage.getItem(BACKUP_KEY)||'[]')}catch(e){}backups.unshift({time:Date.now(),state:JSON.parse(previous)});localStorage.setItem(BACKUP_KEY,JSON.stringify(backups.slice(0,12)))}localStorage.setItem(KEY,next);$('saveStatus').textContent='Saved locally'}catch(e){$('saveStatus').textContent='Storage full';toast('Browser storage is full. Export your project.')}}
-function lang(n){let e=n.split('.').pop().toLowerCase();return({html:'html',htm:'html',js:'javascript',mjs:'javascript',css:'css',json:'json',md:'markdown',txt:'plaintext',xml:'xml',svg:'xml',py:'python',ts:'typescript',tsx:'typescript',jsx:'javascript',yml:'yaml',yaml:'yaml',sh:'shell'})[e]||'plaintext'}
-function saveEditor(){if(!file())return;file().content=editor?editor.getValue():fallback?fallback.value:file().content;persist()}
-function renderFiles(){let list=$('fileList');list.innerHTML='';Object.keys(project().files).sort().forEach(n=>{let row=document.createElement('div');row.className='file'+(n===project().activeFile?' active':'');row.tabIndex=0;let ic=document.createElement('span');ic.textContent=({html:'🌐',css:'▧',javascript:'▣',python:'🐍'})[lang(n)]||'📄';let label=document.createElement('span');label.textContent=n;let meta=document.createElement('small');meta.textContent=lang(n).toUpperCase();row.append(ic,label,meta);row.onclick=()=>openFile(n);row.onkeydown=e=>{if(e.key==='Enter')openFile(n)};list.appendChild(row)})}
-function renderProjects(){let s=$('projectSelect');s.innerHTML='';state.projects.forEach((p,i)=>{let o=document.createElement('option');o.value=i;o.textContent=p.name;s.appendChild(o)});s.value=String(state.current);renderFiles()}
-function syncEditor(){if(!file())return;if(editor){editor.setValue(file().content);monaco.editor.setModelLanguage(editor.getModel(),lang(project().activeFile))}else if(fallback)fallback.value=file().content;$('activeTab').textContent=project().activeFile;$('languageStatus').textContent=lang(project().activeFile).toUpperCase();renderFiles()}
-function openFile(n){saveEditor();if(!project().files[n])return;project().activeFile=n;syncEditor();persist();if(editor)editor.focus()}
-function makeFallback(){if(fallback)return;fallback=document.createElement('textarea');fallback.className='fallback';fallback.spellcheck=false;fallback.setAttribute('aria-label','Code editor');$('editor').appendChild(fallback);$('editorMode').textContent='BASIC EDITOR';fallback.value=file().content;fallback.addEventListener('input',()=>{file().content=fallback.value;$('saveStatus').textContent='Unsaved changes'});fallback.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();fallback.setRangeText('  ',fallback.selectionStart,fallback.selectionEnd,'end')}if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runPreview()}})}
-function createEditor(){if(!window.require){makeFallback();return}require.config({paths:{vs:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs'}});require(['vs/editor/editor.main'],()=>{editor=monaco.editor.create($('editor'),{value:file().content,language:lang(project().activeFile),theme:'vs-dark',automaticLayout:true,minimap:{enabled:false},fontSize:13,tabSize:2,wordWrap:'on',scrollBeyondLastLine:false,quickSuggestions:true});editor.onDidChangeModelContent(()=>{$('saveStatus').textContent='Unsaved changes'});editor.addCommand(monaco.KeyMod.CtrlCmd|monaco.KeyCode.KeyS,saveEditor);editor.addCommand(monaco.KeyMod.CtrlCmd|monaco.KeyCode.Enter,runPreview);$('editorMode').textContent='MONACO EDITOR'},makeFallback)}
-function consoleLog(type,args){let line=document.createElement('div');line.className='log '+type;line.textContent=args.map(x=>{try{return typeof x==='string'?x:JSON.stringify(x)}catch(e){return String(x)}}).join(' ');$('consoleOutput').appendChild(line);$('consoleOutput').scrollTop=$('consoleOutput').scrollHeight}
-function runPreview(){saveEditor();let fs=project().files,hn=Object.keys(fs).find(n=>n.toLowerCase()==='index.html')||Object.keys(fs).find(n=>lang(n)==='html');if(!hn){toast('Add an HTML file to preview');return}let doc=fs[hn].content,base=hn.includes('/')?hn.slice(0,hn.lastIndexOf('/')+1):'';function localPath(url){if(!url||/^(https?:|data:|#|\/\/|mailto:|javascript:)/i.test(url))return null;let parts=(base+url.split(/[?#]/)[0]).split('/'),out=[];for(let p of parts){if(p==='..')out.pop();else if(p&&p!=='.')out.push(p)}return out.join('/')}doc=doc.replace(/<script\b([^>]*?)src=["']([^"']+)["']([^>]*)><\/script>/gi,(whole,a,url,b)=>{let p=localPath(url),f=p&&fs[p];return f&&lang(p)==='javascript'?'<script>'+f.content.replace(/<\/script/gi,'<\\/script')+'<\/script>':whole});doc=doc.replace(/<link\b([^>]*?)href=["']([^"']+)["']([^>]*)>/gi,(whole,a,url,b)=>{let p=localPath(url),f=p&&fs[p];return f&&lang(p)==='css'?'<style>'+f.content+'</style>':whole});doc=doc.replace(/\b(src|href)=["']([^"']+)["']/gi,(whole,attr,url)=>{let p=localPath(url),f=p&&fs[p];return f&&f.content&&f.content.startsWith('data:')?attr+'="'+f.content+'"':whole});$('consoleOutput').innerHTML='';let bridge='<script>(function(){const send=(t,a)=>parent.postMessage({xeonConsole:true,type:t,args:a.map(x=>{try{return typeof x==="string"?x:JSON.stringify(x)}catch(e){return String(x)}})}, "*");["log","info","warn","error"].forEach(t=>{const old=console[t];console[t]=(...a)=>{send(t,a);old.apply(console,a)}});addEventListener("error",e=>send("error",[e.message+" ("+e.lineno+":"+e.colno+")"]));addEventListener("unhandledrejection",e=>send("error",["Unhandled promise rejection",e.reason]));})();<\/script>';doc=doc.includes('<head>')?doc.replace('<head>','<head>'+bridge):bridge+doc;$('preview').srcdoc=doc;toast('Preview refreshed')}
-window.addEventListener('message',e=>{if(e.source!==$('preview').contentWindow||!e.data||!e.data.xeonConsole)return;consoleLog(e.data.type,e.data.args||[])});
-function addTerminal(s,cls){let el=document.createElement('div');if(cls)el.className=cls;el.textContent=s;$('terminalOutput').appendChild(el);$('terminalOutput').scrollTop=$('terminalOutput').scrollHeight}
-function terminalHelp(){return'Available commands:\n  help                 Show this list\n  clear                Clear terminal\n  pwd                  Show virtual project path\n  ls                   List project files\n  cat <file>           Print a file\n  touch <file>         Create an empty file\n  rm <file>            Delete a file\n  echo <text>          Print text\n  run                  Refresh the HTML preview\n  python               Open the Python runner\n  python -c "code"     Run a short Python expression\n\nThis is a browser project terminal, not a full operating-system shell.'}
-async function runPythonCode(code){if(!code.includes('\n')&&code.includes('\\n')){code=code.replace(/\\n/g,'\n');$('pythonCode').value=code;}$('pythonResult').textContent='Running…';$('pythonStatus').textContent='Starting Python…';try{if(!pyodide){if(!pyLoading){pyLoading=(async()=>{let src=document.createElement('script');src.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';document.head.appendChild(src);await new Promise((resolve,reject)=>{src.onload=resolve;src.onerror=()=>reject(Error('Could not load Pyodide. Check your internet connection.'))});pyodide=await loadPyodide();return pyodide})();}await pyLoading}$('pythonStatus').textContent='Python ready · Pyodide';let output='';pyodide.setStdout({batched:s=>output+=s+'\n'});pyodide.setStderr({batched:s=>output+=s+'\n'});let result=await pyodide.runPythonAsync(code);if(result!==undefined&&result!==null)output+=String(result);$('pythonResult').textContent=output||'Code finished with no output.';return output}catch(e){$('pythonResult').textContent='Python error: '+e.message;$('pythonStatus').textContent='Python failed to start';throw e}}
-$('runPython').onclick=()=>{showPanel('python');runPythonCode($('pythonCode').value).then(o=>{if(o)addTerminal(o)}).catch(e=>consoleLog('error',['Python:',e.message]))};
-function showPanel(name){document.querySelectorAll('.dock-tab[data-panel]').forEach(b=>b.classList.toggle('active',b.dataset.panel===name));document.querySelectorAll('.dock-body').forEach(b=>b.classList.toggle('active',b.id===name+'Panel'));if(name==='terminal')$('terminalInput').focus()}
-$('terminalForm').addEventListener('submit',async e=>{e.preventDefault();let raw=$('terminalInput').value.trim();if(!raw)return;$('terminalInput').value='';history.push(raw);historyIndex=history.length;addTerminal('xeon:~$ '+raw);let [cmd,...rest]=raw.split(' '),arg=rest.join(' '),fs=project().files;
-switch(cmd.toLowerCase()){
-case'help':addTerminal(terminalHelp());break;case'clear':$('terminalOutput').innerHTML='';break;case'pwd':addTerminal('/workspace/'+project().name);break;case'ls':addTerminal(Object.keys(fs).join('   ')||'(empty project)');break;case'cat':addTerminal(fs[arg]?fs[arg].content:'cat: file not found: '+arg);break;
-case'touch':if(!arg)addTerminal('Usage: touch filename');else if(fs[arg])addTerminal('File already exists');else{fs[arg]={language:lang(arg),content:''};project().activeFile=arg;persist();renderFiles();syncEditor();addTerminal('Created '+arg)}break;
-case'rm':if(!fs[arg])addTerminal('rm: file not found: '+arg);else if(Object.keys(fs).length===1)addTerminal('Cannot delete the last file');else if(confirm('Delete '+arg+'?')){delete fs[arg];if(project().activeFile===arg)project().activeFile=Object.keys(fs)[0];persist();renderFiles();syncEditor();addTerminal('Deleted '+arg)}break;
-case'echo':addTerminal(arg);break;case'run':runPreview();addTerminal('Preview refreshed.');break;case'python':if(!arg){showPanel('python');break}let match=arg.match(/^-c\s+["']([\s\S]*)["']$/);if(match){showPanel('python');try{addTerminal(await runPythonCode(match[1]))}catch(e){addTerminal('Python error: '+e.message)}}else addTerminal('Usage: python or python -c "print(123)"');break;
-default:addTerminal('Command not found: '+cmd+'. Type help for commands.')}
-});
-$('terminalInput').addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();historyIndex=Math.max(0,historyIndex-1);e.target.value=history[historyIndex]||''}if(e.key==='ArrowDown'){e.preventDefault();historyIndex=Math.min(history.length,historyIndex+1);e.target.value=history[historyIndex]||''}});
-function validPath(n){return /^[\w.-]+(?:\/[\w.-]+)*$/.test(n)&&!n.split('/').some(p=>p==='.'||p==='..')&&!n.startsWith('/')}function newFile(){let n=prompt('New file path (example: src/app.js):');if(!n)return;n=n.trim().replace(/\\\\/g,'/');if(!validPath(n)||project().files[n]){toast('Invalid path or file already exists');return}project().files[n]={language:lang(n),content:''};project().activeFile=n;persist();syncEditor()}
-function renameFile(){let old=project().activeFile,n=prompt('Rename file or move it to a folder:',old);if(!n||n===old)return;n=n.trim().replace(/\\\\/g,'/');if(!validPath(n)||project().files[n]){toast('Invalid path or file already exists');return}saveEditor();project().files[n]=project().files[old];delete project().files[old];project().activeFile=n;persist();syncEditor()}
-function deleteFile(){let n=project().activeFile;if(Object.keys(project().files).length===1){toast('A project must keep one file');return}if(confirm('Delete '+n+'?')){delete project().files[n];project().activeFile=Object.keys(project().files)[0];persist();syncEditor()}}
-function newProject(){let n=prompt('Project name:','New Project');if(!n)return;saveEditor();state.projects.push(makeProject(n.trim()||'New Project'));state.current=state.projects.length-1;persist();renderProjects();syncEditor()}
-function projectMenu(){let c=prompt('Type R to rename this project or D to delete it:');if(!c)return;if(c.toLowerCase()==='r'){let n=prompt('Project name:',project().name);if(n){project().name=n.trim()||project().name;persist();renderProjects()}}else if(c.toLowerCase()==='d'&&state.projects.length>1&&confirm('Delete '+project().name+'?')){state.projects.splice(state.current,1);state.current=0;persist();renderProjects();syncEditor()}}
-function exportProject(){saveEditor();let b=new Blob([JSON.stringify(project(),null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=(project().name.replace(/[^\w-]/g,'_')||'xeon-project')+'.json';a.click();URL.revokeObjectURL(u);toast('Project exported')}
-async function exportZip(){saveEditor();if(!window.JSZip){toast('ZIP library is still loading. Try again shortly.');return}try{let zip=new JSZip(),p=project();Object.entries(p.files).forEach(([path,f])=>{let v=f.content||'';if(v.startsWith('data:')&&v.includes(';base64,'))zip.file(path,v.split(';base64,')[1],{base64:true});else zip.file(path,v)});zip.file('.xeon-project.json',JSON.stringify({name:p.name,activeFile:p.activeFile,format:1},null,2));let blob=await zip.generateAsync({type:'blob'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(p.name.replace(/[^\\w-]/g,'_')||'xeon-project')+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('ZIP project exported')}catch(e){toast('ZIP export failed: '+e.message)}}
-async function importZipFile(f){if(!f)return;if(!window.JSZip){toast('ZIP library is unavailable. Check your connection.');return}try{let zip=await JSZip.loadAsync(f),files={},manifest=null;let entries=Object.values(zip.files).filter(x=>!x.dir);for(const entry of entries){if(entry.name==='.xeon-project.json'){try{manifest=JSON.parse(await entry.async('string'))}catch(e){}continue}let path=entry.name.replace(/^\/+/,'' );if(!validPath(path))continue;let ext=path.split('.').pop().toLowerCase(),binary=/^(png|jpe?g|gif|webp|ico|woff2?|ttf|otf|mp3|wav|ogg|mp4|webm|pdf)$/.test(ext);let content;if(binary){let mime=({png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',ico:'image/x-icon',woff:'font/woff',woff2:'font/woff2',ttf:'font/ttf',otf:'font/otf',mp3:'audio/mpeg',wav:'audio/wav',ogg:'audio/ogg',mp4:'video/mp4',webm:'video/webm',pdf:'application/pdf'})[ext]||'application/octet-stream';content='data:'+mime+';base64,'+await entry.async('base64')}else content=await entry.async('string');files[path]={language:lang(path),content}}if(!Object.keys(files).length)throw Error('No usable files were found in that ZIP.');let name=(manifest&&manifest.name)||f.name.replace(/\\.zip$/i,'');state.projects.push({name,files,activeFile:files[(manifest&&manifest.activeFile)]?(manifest.activeFile):(Object.keys(files).find(x=>x.toLowerCase()==='index.html')||Object.keys(files)[0])});state.current=state.projects.length-1;persist();renderProjects();syncEditor();toast('Project imported: '+name)}catch(e){toast('Import failed: '+e.message)}}
-function restoreBackup(){let backups=[];try{backups=JSON.parse(localStorage.getItem(BACKUP_KEY)||'[]')}catch(e){}if(!backups.length){toast('No restore points yet. They are created automatically when project changes are saved.');return}let choice=prompt('Restore point (enter number):\\n'+backups.slice(0,12).map((b,i)=>(i+1)+'. '+new Date(b.time).toLocaleString()+' — '+((b.state.projects||[]).length)+' project(s)').join('\\n'));if(!choice)return;let index=Number(choice)-1;if(!Number.isInteger(index)||!backups[index]){toast('Invalid restore point');return}if(!confirm('Restore this backup? Your current workspace will first be backed up.'))return;let current=localStorage.getItem(KEY);if(current){backups.unshift({time:Date.now(),state:JSON.parse(current)});backups=backups.slice(0,12)}let chosen=backups[index+1]||backups[index];if(!chosen||!chosen.state){toast('That restore point is unavailable');return}state=clone(chosen.state);state.current=Math.max(0,Math.min(state.current||0,state.projects.length-1));localStorage.setItem(BACKUP_KEY,JSON.stringify(backups));localStorage.setItem(KEY,JSON.stringify(state));renderProjects();syncEditor();toast('Workspace restored')}
-$('projectSelect').onchange=e=>{saveEditor();state.current=Number(e.target.value);persist();renderProjects();syncEditor()};
-$('newProjectBtn').onclick=newProject;$('projectMenu').onclick=projectMenu;$('newFileBtn').onclick=newFile;$('renameFileBtn').onclick=renameFile;$('deleteFileBtn').onclick=deleteFile;
-$('aboutBtn').onclick=()=>{if(!$('aboutDialog').open)$('aboutDialog').showModal()};
-$('closeAbout').onclick=()=>$('aboutDialog').close();
-$('aboutDialog').addEventListener('click',e=>{if(e.target===$('aboutDialog'))$('aboutDialog').close()});
-$('saveBtn').onclick=()=>{saveEditor();toast('Saved in this browser')};$('exportBtn').onclick=exportProject;$('zipExportBtn').onclick=exportZip;$('zipImportBtn').onclick=()=>$('zipInput').click();$('zipInput').onchange=e=>{importZipFile(e.target.files[0]);e.target.value=''};$('historyBtn').onclick=restoreBackup;$('runBtn').onclick=runPreview;$('refreshBtn').onclick=runPreview;
-document.querySelectorAll('.dock-tab[data-panel]').forEach(b=>b.onclick=()=>showPanel(b.dataset.panel));$('clearDock').onclick=()=>{let active=document.querySelector('.dock-tab.active')?.dataset.panel;if(active==='terminal')$('terminalOutput').innerHTML='';else if(active==='console')$('consoleOutput').innerHTML='';else $('pythonResult').textContent=''};
-let resizing=false,startY=0,startH=0;$('dockResize').addEventListener('pointerdown',e=>{resizing=true;startY=e.clientY;startH=$('dock').getBoundingClientRect().height;$('dockResize').setPointerCapture(e.pointerId)});$('dockResize').addEventListener('pointermove',e=>{if(!resizing)return;let h=Math.max(110,Math.min(window.innerHeight*.65,startH+startY-e.clientY));$('dock').style.height=h+'px'});$('dockResize').addEventListener('pointerup',()=>resizing=false);$('dockResize').addEventListener('pointercancel',()=>resizing=false);
-window.addEventListener('beforeunload',saveEditor);renderProjects();createEditor();setTimeout(runPreview,800);
-})();
-</script>
-</body></html>
+</section>
+<section id="why" class="wrap"><div class="section-head"><div class="eyebrow">A different kind of coding tool</div><h2>Why choose Xeon over a paid editor?</h2><p>Not every project needs an expensive development setup. Xeon focuses on making the basics approachable and accessible.</p></div>
+<table class="compare"><thead><tr><th>What matters</th><th>Xeon Studio</th><th>Typical subscription-based editor</th></tr></thead><tbody>
+<tr><td>Cost</td><td class="xeon">Free to use; no paid plan in this preview</td><td>May require a recurring subscription for full features</td></tr>
+<tr><td>Getting started</td><td class="xeon">Open a browser page — no installer</td><td>Often requires downloading and setting up an application</td></tr>
+<tr><td>Source code</td><td class="xeon">Open source under GPL-3.0; inspect, modify, and share under its terms</td><td>Depends on the editor's license and business model</td></tr>
+<tr><td>Core workflow</td><td class="xeon">Editor, project files, web preview, and browser Python in one place</td><td>Varies; many offer broader professional tooling</td></tr>
+<tr><td>Data &amp; sync</td><td class="xeon">Projects are stored locally in your browser; export them yourself</td><td>Some offer integrated cloud sync and team services</td></tr>
+</tbody></table>
+<div class="honest"><strong>Keeping it real:</strong> Xeon is an actively developed early preview, not yet a full replacement for mature professional IDEs. It does not currently offer a real operating-system terminal, automatic cloud sync, team collaboration, or the advanced debugging and language tooling found in some paid products. If you want a lightweight, free place to learn, prototype, and build browser projects, that's where Xeon aims to shine.</div>
+</section>
+<section class="wrap"><div class="cta"><div><h2>Your next project starts here.</h2><p>Open the workspace and start turning an idea into code.</p></div><a class="btn primary" href="studio.html">Open Xeon Studio →</a></div></section>
+</main>
+<footer class="footer"><div class="wrap footerin"><span>© Xeon Studio · Built for people who want to code.</span><span><a href="https://github.com/supermegaultrasword/Xeon">GitHub</a> · <a href="https://github.com/supermegaultrasword/Xeon/blob/main/README.md">Documentation</a> · <a href="https://github.com/supermegaultrasword/Xeon/blob/main/LICENSE">GPL-3.0 License</a> · <a href="https://github.com/supermegaultrasword/Xeon/issues">Feedback</a></span></div></footer>
+</body>
+</html>
