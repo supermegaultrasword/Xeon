@@ -2,7 +2,7 @@
 
 ### A coding workspace that runs in your browser.
 
-[**Open Xeon Studio**](https://supermegaultrasword.github.io/Xeon/) · [Report a bug](https://github.com/supermegaultrasword/Xeon/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/supermegaultrasword/Xeon/issues/new?template=feature_request.yml)
+[**Visit the Xeon homepage**](https://supermegaultrasword.github.io/Xeon/) · [**Open the coding workspace**](https://supermegaultrasword.github.io/Xeon/studio.html) · [Report a bug](https://github.com/supermegaultrasword/Xeon/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/supermegaultrasword/Xeon/issues/new?template=feature_request.yml)
 
 **Free to try · Browser-based · No installer required**
 
@@ -18,7 +18,7 @@ It is being developed for curious beginners, students, hobbyists, and experience
 
 ## Try it
 
-The quickest way to get started is to [open Xeon Studio online](https://supermegaultrasword.github.io/Xeon/).
+Start at the [Xeon Studio homepage](https://supermegaultrasword.github.io/Xeon/) for the feature overview and getting-started guide, or [open the coding workspace directly](https://supermegaultrasword.github.io/Xeon/studio.html).
 
 No account or installer is currently required. A modern browser and an internet connection are recommended because the editor and Python runtime are loaded from external CDNs.
 
