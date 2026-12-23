@@ -198,7 +198,7 @@ for number in range(1, 6):
 <script>
 (function(){
 'use strict';
-const KEY='xeon-studio-workspaces-v2', clone=x=>JSON.parse(JSON.stringify(x));
+const KEY='xeon-studio-workspaces-v2', BACKUP_KEY='xeon-studio-history-v1', clone=x=>JSON.parse(JSON.stringify(x));
 const starterFiles={
 'index.html':{language:'html',content:'<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>My Xeon Project</title>\n  <link rel="stylesheet" href="styles.css">\n</head>\n<body>\n  <main class="card">\n    <h1>Hello, world.</h1>\n    <p>Edit this page and press Run.</p>\n    <button id="hello">Click me</button>\n  </main>\n  <script src="script.js"><\/script>\n</body>\n</html>'},
 'script.js':{language:'javascript',content:'const button = document.querySelector("#hello");\nif (button) button.addEventListener("click", () => console.log("Hello from Xeon!"));\nconsole.log("Preview is running.");'},
@@ -211,7 +211,7 @@ state.current=Math.max(0,Math.min(state.current||0,state.projects.length-1));
 let editor=null,fallback=null,pyodide=null,pyLoading=null,history=[],historyIndex=0,toastTimer;
 const $=id=>document.getElementById(id), project=()=>state.projects[state.current], file=()=>project().files[project().activeFile];
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1900)}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));$('saveStatus').textContent='Saved locally'}catch(e){$('saveStatus').textContent='Storage full';toast('Browser storage is full. Export your project.')}}
+function persist(){try{const next=JSON.stringify(state),previous=localStorage.getItem(KEY);if(previous&&previous!==next){let backups=[];try{backups=JSON.parse(localStorage.getItem(BACKUP_KEY)||'[]')}catch(e){}backups.unshift({time:Date.now(),state:JSON.parse(previous)});localStorage.setItem(BACKUP_KEY,JSON.stringify(backups.slice(0,12)))}localStorage.setItem(KEY,next);$('saveStatus').textContent='Saved locally'}catch(e){$('saveStatus').textContent='Storage full';toast('Browser storage is full. Export your project.')}}
 function lang(n){let e=n.split('.').pop().toLowerCase();return({html:'html',htm:'html',js:'javascript',mjs:'javascript',css:'css',json:'json',md:'markdown',txt:'plaintext',xml:'xml',svg:'xml',py:'python',ts:'typescript',tsx:'typescript',jsx:'javascript',yml:'yaml',yaml:'yaml',sh:'shell'})[e]||'plaintext'}
 function saveEditor(){if(!file())return;file().content=editor?editor.getValue():fallback?fallback.value:file().content;persist()}
 function renderFiles(){let list=$('fileList');list.innerHTML='';Object.keys(project().files).sort().forEach(n=>{let row=document.createElement('div');row.className='file'+(n===project().activeFile?' active':'');row.tabIndex=0;let ic=document.createElement('span');ic.textContent=({html:'🌐',css:'▧',javascript:'▣',python:'🐍'})[lang(n)]||'📄';let label=document.createElement('span');label.textContent=n;let meta=document.createElement('small');meta.textContent=lang(n).toUpperCase();row.append(ic,label,meta);row.onclick=()=>openFile(n);row.onkeydown=e=>{if(e.key==='Enter')openFile(n)};list.appendChild(row)})}
