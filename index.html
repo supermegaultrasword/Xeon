@@ -118,10 +118,71 @@ select{padding:8px 10px}
  .python-pane textarea{border-right:0;border-bottom:1px solid var(--line)}
 }
 
+
+/* Xenon-inspired terminal palette: UI chrome only; preserve Monaco syntax colors. */
+:root{
+ --bg:#080d0a;--panel:#101910;--panel2:#192419;--line:#35432b;
+ --text:#d9ef9b;--muted:#a0ae65;--accent:#e4d64f;--green:#a8d95b;
+ --red:#ff8178;--glow:rgba(207,220,65,.15)
+}
+body{background:radial-gradient(ellipse at 50% -30%,#27331a 0%,#111b10 43%,#080d0a 82%);color:#d9ef9b}
+.topbar{background:rgba(9,16,10,.94);border-bottom-color:#3a4829;box-shadow:0 8px 30px #0006}
+.brand{display:flex;align-items:center;gap:10px;letter-spacing:.08em}
+.xeon-mark{
+ width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:0;
+ border:1px solid #b4c94a;border-radius:9px;
+ background:linear-gradient(145deg,#29351a,#111a10);
+ color:#e8df55;font:900 17px/1 ui-monospace,SFMono-Regular,monospace;
+ letter-spacing:-.12em;padding-right:3px;
+ box-shadow:inset 0 0 13px #c8d94a1c,0 0 17px #c4d84a17
+}
+.xeon-mark span:first-child{transform:translateY(-3px) skewY(-8deg)}
+.xeon-mark span:last-child{transform:translateY(3px) skewY(-8deg);color:#a8d95b}
+.brand-name{display:flex;align-items:baseline;gap:7px}
+.brand b{background:linear-gradient(110deg,#f0e45b,#a9d65b 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-name small{font-size:10px;color:#b3c77b;letter-spacing:.19em}
+.tag{border-color:#536331;background:#182315;color:#d5df8a}
+button,select{border-color:#465536;background:linear-gradient(180deg,#25331e,#192519);color:#dceba7}
+button:hover{border-color:#e1d64e;background:#303d20;box-shadow:0 0 0 3px rgba(224,214,78,.09)}
+button.primary{background:linear-gradient(135deg,#748d31,#b0a82d);border-color:#d9d14c;color:#10170b;box-shadow:0 5px 18px #b8b83a22;font-weight:750}
+button.primary:hover{background:linear-gradient(135deg,#8ca83b,#d1c43c)}
+.workspace{background:transparent}
+.panel{background:rgba(12,20,12,.96);border-color:#35442b;box-shadow:0 12px 35px #0005}
+.head{background:linear-gradient(180deg,#202d1b,#151f14);border-bottom-color:#39472a;color:#e0d65e}
+.projectbar,.explorer-footer{background:#111b11;border-color:#35432a}
+.section-label{color:#b5c66b}
+.file{color:#c9dda0}
+.file.active{background:linear-gradient(90deg,#6f812b40,#6f812b12);border-color:#9eaa3b66;color:#f0efb2}
+.file:hover{background:#26351d}
+.file small,.folder{color:#b4c27b}
+.tabs,.dock-tabs{background:#172216;border-color:#3a482c}
+.tab{color:#aebd7a}
+.tab.active{background:#0b130b;color:#e5e69a;border-top-color:#e1d64e}
+.dock{background:#0b130c}
+.dock-resize{background:#39472b}
+.dock-resize:hover{background:#c5c944}
+.dock-tab{color:#aeba76}
+.dock-tab.active{color:#e7e99b;border-bottom-color:#e1d64e}
+.terminal-output,.console-output,.python-result{color:#cce59a}
+.term-line{background:#101a10;border-color:#39472b}
+.prompt,.ok{color:#b8e36b}
+.term-line input{color:#e8edaa}
+.python-actions{background:#131e12;border-color:#39472b}
+.status{background:#101a10;border-color:#39472b;color:#aeba76}
+.log{border-bottom-color:#2d3a25}
+.log.info{color:#d9d75f}
+.toast{background:#26351b;border-color:#a1a93d;color:#f0edb1;box-shadow:0 12px 35px #0009}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:#e1d64e}
+.preview-toolbar button{color:#e2eaa4}
+/* Keep the code surface and Monaco's language token colors untouched. */
+.editor-area,#editor,.fallback{background:#0b1222}
+.fallback{color:#dce8fb}
+@media(max-width:850px){.brand-name small{display:none}}
+
 </style>
 </head>
 <body>
-<header class="topbar"><div class="brand">◈ <b>XEON</b> STUDIO</div><span class="tag">BROWSER IDE</span><div class="spacer"></div><div class="actions"><button id="saveBtn">Save</button><button id="exportBtn">JSON</button><button id="zipExportBtn">ZIP</button><button id="zipImportBtn">Import</button><button id="historyBtn">History</button><button class="primary" id="runBtn">▶ Run</button></div></header><input id="zipInput" type="file" accept=".zip,application/zip" hidden>
+<header class="topbar"><div class="brand"><span class="xeon-mark" aria-label="Xenon atomic number 54"><span>5</span><span>4</span></span><span class="brand-name"><b>XEON</b> <small>STUDIO</small></span></div><span class="tag">BROWSER IDE</span><div class="spacer"></div><div class="actions"><button id="saveBtn">Save</button><button id="exportBtn">JSON</button><button id="zipExportBtn">ZIP</button><button id="zipImportBtn">Import</button><button id="historyBtn">History</button><button class="primary" id="runBtn">▶ Run</button></div></header><input id="zipInput" type="file" accept=".zip,application/zip" hidden>
 <main class="workspace">
 <section class="panel"><div class="head"><span>Explorer</span><button id="newProjectBtn">＋ Project</button></div><div class="projectbar"><select id="projectSelect" aria-label="Current project"></select><button id="projectMenu" title="Project options">•••</button></div><div class="files"><div class="section-label">PROJECT FILES</div><div id="fileList"></div></div><div class="explorer-footer"><button id="newFileBtn">＋ File</button><button id="renameFileBtn">Rename</button><button id="deleteFileBtn">Delete</button></div></section>
 <section class="panel"><div class="tabs"><div class="tab active" id="activeTab">index.html</div><div class="spacer"></div><span style="padding:10px;color:var(--muted);font-size:10px" id="editorMode">MONACO</span></div><div class="editor-area" id="editor"></div><div class="dock-resize" id="dockResize" title="Drag to resize panel"></div><section class="dock" id="dock"><div class="dock-tabs"><button class="dock-tab active" data-panel="terminal">Terminal</button><button class="dock-tab" data-panel="python">Python</button><button class="dock-tab" data-panel="console">Console</button><div class="spacer"></div><button class="dock-tab" id="clearDock">Clear</button></div>
