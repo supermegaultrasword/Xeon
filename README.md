@@ -91,4 +91,8 @@ The long-term goal is to grow Xeon into a dependable, accessible coding platform
 
 ## License
 
-A license has not yet been selected for this repository. Until a license is added, do not assume that the source code is available for redistribution, modification, or commercial reuse. See the repository owner for permission.
+Xeon Studio's original project code is licensed under the **GNU General Public License v3.0 only (GPL-3.0-only)**. See [LICENSE](LICENSE) for the full license text.
+
+When distributing a modified version of Xeon Studio, you must provide recipients with the corresponding source code under GPL-3.0, along with the required notices. You may use, modify, and redistribute the project under the license terms.
+
+Third-party libraries and assets retain their own licenses; the project license does not replace or override those separate terms.
