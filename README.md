@@ -95,4 +95,6 @@ Xeon Studio's original project code is licensed under the **GNU General Public L
 
 When distributing a modified version of Xeon Studio, you must provide recipients with the corresponding source code under GPL-3.0, along with the required notices. You may use, modify, and redistribute the project under the license terms.
 
-Third-party libraries and assets retain their own licenses; the project license does not replace or override those separate terms.
+## Third-party components
+
+Xeon Studio uses separately licensed third-party libraries. Their licenses remain separate from Xeon's GPL-3.0-only license. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the `licenses/` directory for component versions, license texts, and required notices.
